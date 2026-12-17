@@ -1,0 +1,3 @@
+# terminal rendering for cmux, which embeds ghostty
+# cmux's own settings live in ~/.config/cmux-next/cmux-next.json
+font-family = CaskaydiaCove Nerd Font

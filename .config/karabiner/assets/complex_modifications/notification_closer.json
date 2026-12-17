@@ -1,0 +1,26 @@
+{
+    "title": "Close Top Notification",
+    "rules": [
+        {
+            "description": "Option + Esc to close top notification",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "escape",
+                        "modifiers": {
+                            "mandatory": [
+                                "option"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "shell_command": "osascript -e '\n                                tell application \"System Events\"\n                                    try\n                                        -- Get the Notification Center UI element\n                                        set notificationCenter to first application process whose title is \"NotificationCenter\"\n                                        \n                                        -- Get only the first (top) notification window\n                                        set topNotification to first window of notificationCenter\n                                        \n                                        -- Click the close button of the top notification\n                                        click button 1 of topNotification\n                                    end try\n                                end tell\n                            '"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

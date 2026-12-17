@@ -1,0 +1,13 @@
+{
+  "appearance": {
+    "backgroundBlur": "glass",
+    "density": "compact",
+    "mode": "dark",
+    "agentGlow": true
+  },
+  "schemaVersion": 1,
+  "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "app": {
+    "showMenuBarIcon": false
+  }
+}

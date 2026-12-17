@@ -1,0 +1,42 @@
+# the same checks pre-commit runs locally, plus a dry run of the bootstrap script
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install tools
+        run: brew install fish shellcheck shfmt stylua trufflehog
+
+      - name: shellcheck
+        run: git ls-files -z '*.sh' .bashrc .bash_profile | xargs -0 shellcheck --severity=warning
+
+      - name: shfmt
+        run: git ls-files -z '*.sh' .bashrc .bash_profile | xargs -0 shfmt -d
+
+      - name: stylua
+        run: git ls-files -z '*.lua' | grep -zv 'Spoons/' | xargs -0 stylua --check
+
+      - name: fish syntax
+        run: |
+          git ls-files -z '*.fish' | while IFS= read -r -d '' file; do
+            fish --no-execute "$file"
+          done
+
+      - name: secret scan
+        run: trufflehog filesystem . --exclude-paths .github/trufflehog-exclude.txt --results=verified,unknown --fail --no-update
+
+      - name: bootstrap dry run
+        env:
+          TERM: xterm-256color
+        run: ./bootstrap.sh --dry-run

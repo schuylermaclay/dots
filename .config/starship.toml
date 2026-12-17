@@ -1,0 +1,421 @@
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Prompt format
+format = """
+$hostname\
+$env_var\
+$username\
+$sudo\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_metrics\
+$git_status\
+
+$fill\
+
+$buf\
+$c\
+$cmake\
+$crystal\
+$elixir\
+$elm\
+$erlang\
+$golang\
+$guix_shell\
+$haskell\
+$helm\
+$java\
+$julia\
+$kotlin\
+$lua\
+$nix_shell\
+$php\
+$python\
+$raku\
+$rlang\
+$ruby\
+$rust\
+$scala\
+$singularity\
+$solidity\
+$swift\
+$zig\
+
+$conda\
+$vagrant\
+$terraform\
+$deno\
+$aws\
+$gcloud\
+
+$jobs\
+$os\
+$container\
+$direnv\
+$package\
+$nodejs\
+$kubernetes\
+$docker_context\
+$battery\
+$localip\
+
+$status\
+$cmd_duration\
+$shell\
+$shlvl\
+$time
+$character
+"""
+
+# primary keys
+continuation_prompt = '▶▶ '
+add_newline = false
+command_timeout = 2000
+
+# general
+[line_break]
+disabled = true
+
+
+# the actual prompt
+[character]
+format = "$symbol "
+success_symbol = '[󰜴](bold green) '
+error_symbol = '[󰜴](bold red) '
+
+# left prompt
+[hostname]
+ssh_symbol = " "
+disabled = true
+
+# why is this here?
+[env_var.VIMSHELL] # vim subshell
+format = "[$env_value]($style) "
+style = 'green italic'
+disabled = true
+
+[username]
+style_user = "yellow bold"
+style_root = "purple bold italic"
+format = "[$user]($style) ▻ "
+disabled = true
+
+[sudo]
+format = "[$symbol]($style) "
+style = "italic bright-purple"
+symbol = "◇┈"
+disabled = true
+
+# spaces for bizarre left truncation
+[directory]
+read_only = " 󰌾"
+fish_style_pwd_dir_length = 3
+truncation_length = 5
+truncate_to_repo = true
+use_logical_path = false
+truncation_symbol = "…"
+repo_root_format = 'GIT:[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) '
+style = "italic blue"
+format = '[$path]($style)[$read_only]($read_only_style) '
+
+[git_branch]
+symbol = " "
+format = "[ $symbol $branch(:$remote_branch)]($style) "
+style = "bold italic white"
+
+# fill
+[fill]
+symbol = " "
+style = "yellow"
+disabled = false
+
+
+
+# right prompt - misc
+
+
+[battery]
+disabled = true
+format = "[$percentage $symbol]($style) "
+full_symbol = "[█](italic green)"
+charging_symbol = "[↑](italic green)"
+discharging_symbol = "[↓](italic red)"
+unknown_symbol = "[░](italic)"
+empty_symbol = "[▃](italic red)"
+
+[[battery.display]]
+threshold = 40
+style = "dimmed yellow"
+
+[[battery.display]]
+threshold = 70
+style = "dimmed white"
+
+[localip]
+ssh_only = true
+format = "◯ [$localipv4](magenta) "
+disabled = false
+
+[jobs]
+disabled = true
+format = "[ $symbol$number]($style) "
+style = "white"
+symbol = "[▶ ](blue italic)"
+
+[aws]
+disabled = true
+symbol = " "
+format = '[$symbol($profile)(\($region\))(\[$duration\])]($style) '
+style = "italic blue"
+force_display = true
+[aws.profile_aliases]
+nb = 'nb'
+
+[gcloud]
+format = '[$symbol$active]($style) '
+style = 'bold yellow'
+disabled = true
+
+[docker_context]
+disabled = true
+symbol = " "
+format = "docker [$symbol$context]($style) "
+
+
+
+# right prompt - essentials
+
+[direnv]
+disabled = false
+
+[status]
+disabled = false
+format = '[$common_meaning $status $symbol]($style) '
+style = 'bg:#0f5700'
+map_symbol = true
+
+[cmd_duration]
+min_time = 0
+show_milliseconds = true
+show_notifications = true
+min_time_to_notify = 45_000
+format = "[$duration](italic bright-yellow) "
+
+[shell]
+fish_indicator = '🐠'
+bash_indicator = ''
+zsh_indicator = 'z'
+unknown_indicator = ''
+format = "[$indicator]($style) "
+style = 'cyan bold'
+disabled = false
+
+[shlvl]
+disabled = true
+format = '×[$shlvl]($style) '
+threshold = 1
+repeat = true
+style = "purple"
+
+[time]
+disabled = false
+format = "[$time]($style) "
+time_format = "%R"
+utc_time_offset = "local"
+style = "dimmed white"
+
+[lua]
+symbol = " "
+format = "lua [${symbol}${version}]($style) "
+style = "italic bright-yellow"
+
+[python]
+symbol = " "
+format = "py [${symbol}${version}]($style) "
+version_format = "${major}.${minor}"
+style = "italic bright-yellow"
+
+[perl]
+disabled = true
+symbol = " "
+
+[pijul_channel]
+disabled = true
+symbol = " "
+
+[ocaml]
+disabled = true
+symbol = " "
+
+[swift]
+symbol = " "
+format = "sw [${symbol}${version}]($style) "
+style = "italic bright-red"
+version_format = "${major}.${minor}"
+
+[deno]
+format = "deno [∫ $version](blue italic) "
+version_format = "${major}.${minor}"
+
+[c]
+symbol = " "
+format = "c [$symbol($version(-$name))]($style) "
+
+[dart]
+disabled = true
+symbol = " "
+format = "dart [$symbol($version )]($style) "
+
+[julia]
+disabled = true
+symbol = " "
+format = "jl [$symbol($version )]($style) "
+
+[package]
+symbol = "󰏗 "
+format = "[$symbol$version]($style) "
+version_format = "${major}.${minor}"
+style = "bright-yellow italic"
+
+[crystal]
+disabled = true
+symbol = " "
+
+[fennel]
+disabled = true
+symbol = " "
+
+[haxe]
+disabled = true
+symbol = " "
+
+[elm]
+disabled = true
+symbol = "◩ "
+format = "elm [$symbol($version )]($style) "
+
+[guix_shell]
+symbol = " "
+
+[buf]
+disabled = true
+symbol = " "
+format = "buf [$symbol $version $buf_version]($style) "
+
+[rust]
+symbol = " "
+format = "rs [$symbol$version]($style) "
+version_format = "${major}.${minor}"
+style = "italic red"
+
+[kotlin]
+disabled = true
+symbol = " "
+
+[elixir]
+disabled = true
+symbol = " "
+format = "exs [$symbol $version OTP $otp_version ]($style) "
+
+[golang]
+symbol = " "
+format = "go [$symbol($version )]($style) "
+
+[haskell]
+disabled = true
+symbol = " "
+format = "hs [$symbol($version )]($style) "
+
+[memory_usage]
+disabled = true
+symbol = "󰍛 "
+format = "[${ram}( ${swap})]($style) "
+threshold = -1
+style = 'bold dimmed green'
+
+[nix_shell]
+disabled = true
+symbol = " "
+format = "nix [$symbol$state $name]($style) "
+
+[nodejs]
+# this seems to be super slow (93ms)
+disabled = true
+symbol = " "
+format = "[$symbol($version)](italic bright-green) "
+detect_files = ["package-lock.json", "yarn.lock"]
+version_format = "${major}.${minor}"
+
+[ruby]
+disabled = true
+symbol = " "
+format = "rb [${symbol}${version}]($style)"
+version_format = "${major}.${minor}"
+style = "italic red"
+
+[rlang]
+disabled = true
+symbol = "󰟔 "
+
+[java]
+symbol = " "
+format = "java [${symbol}(${version} )]($style) "
+
+[scala]
+symbol = " "
+
+[php]
+disabled = true
+symbol = " "
+
+[zig]
+
+symbol = " "
+
+[os.symbols]
+Alpaquita = " "
+Alpine = " "
+AlmaLinux = " "
+Amazon = " "
+Android = " "
+Arch = " "
+Artix = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = "󰛓 "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Illumos = "󰈸 "
+Kali = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+OpenBSD = "󰈺 "
+openSUSE = " "
+OracleLinux = "󰌷 "
+Pop = " "
+Raspbian = " "
+Redhat = " "
+RedHatEnterprise = " "
+RockyLinux = " "
+Redox = "󰀘 "
+Solus = "󰠳 "
+SUSE = " "
+Ubuntu = " "
+Unknown = " "
+Void = " "
+Windows = "󰍲 "

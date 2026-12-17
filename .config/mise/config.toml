@@ -1,0 +1,7 @@
+# global defaults (linked to ~/.config/mise/config.toml); pin exact versions per project in that project's own mise.toml
+[tools]
+node = "lts"
+go = "latest"
+rust = "stable"
+java = "temurin-25"
+zig = "latest"

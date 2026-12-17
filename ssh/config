@@ -1,0 +1,8 @@
+# linked to ~/.ssh/config by link.sh
+# machine-specific or private hosts go in ~/.ssh/config.local (untracked; fine if it doesn't exist)
+Include ~/.ssh/config.local
+
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519

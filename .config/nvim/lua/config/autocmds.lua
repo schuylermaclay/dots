@@ -1,0 +1,83 @@
+-- Place this in your config, e.g. ~/.config/nvim/lua/config/autocmds.lua
+--
+-- -- Define log_debug in the outer scope so it's available everywhere
+-- local function log_debug(msg)
+--   -- Log to messages
+--   vim.cmd("echomsg '[Persistence Debug] " .. msg .. "'")
+--
+--   -- Also show as notification with longer timeout (8000ms = 8 seconds)
+--   vim.notify("[Persistence Debug] " .. msg, vim.log.levels.INFO, {
+--     timeout = 8000,
+--     title = "Persistence Debug",
+--   })
+-- end
+--
+-- local function restore_persistence_session()
+--   -- Check if persistence.nvim is available
+--   local has_persistence, persistence = pcall(require, "persistence")
+--   if not has_persistence then
+--     log_debug("persistence.nvim not available")
+--     return
+--   end
+--   log_debug("persistence.nvim loaded successfully")
+--
+--   -- Get session directory - default to standard location if not configured
+--   local session_dir = vim.fn.stdpath("state") .. "/sessions"
+--   log_debug("Session directory: " .. session_dir)
+--
+--   -- Check if directory exists
+--   if vim.fn.isdirectory(session_dir) == 0 then
+--     log_debug("Sessions directory does not exist!")
+--     return
+--   end
+--
+--   -- More detailed argc and GIT_EDITOR checks
+--   local argc = vim.fn.argc()
+--   local git_editor = vim.env.GIT_EDITOR or ""
+--   log_debug("argc: " .. argc .. " (should be 0 for session restore)")
+--   log_debug("GIT_EDITOR: '" .. git_editor .. "'")
+--
+--   -- List files in session directory
+--   local dir_contents = vim.fs.dir(session_dir)
+--   log_debug("Files in session directory:")
+--   for name in dir_contents do
+--     log_debug("- " .. name)
+--   end
+--
+--   -- Separate checks for clearer debugging
+--   if argc > 0 then
+--     log_debug("Skipping session restore because files were specified (argc > 0)")
+--     return
+--   end
+--
+--   if vim.env.GIT_EDITOR then
+--     log_debug("Skipping session restore because GIT_EDITOR is set")
+--     return
+--   end
+--
+--   -- Check if a session exists before trying to load it
+--   local session_path = session_dir .. "/default"
+--   local session_exists = vim.fn.filereadable(session_path) == 1
+--   log_debug("Session path: " .. session_path)
+--   log_debug("Session exists: " .. tostring(session_exists))
+--
+--   if session_exists then
+--     log_debug("Attempting to load session...")
+--     persistence.load()
+--     log_debug("Session load attempt completed")
+--   else
+--     log_debug("No session file found, skipping restoration")
+--   end
+-- end
+--
+-- vim.api.nvim_create_autocmd("VimEnter", {
+--   callback = function()
+--     log_debug("VimEnter triggered")
+--     -- Defer the session restoration to ensure all plugins are loaded
+--     vim.defer_fn(function()
+--       log_debug("Starting deferred session restoration")
+--       restore_persistence_session()
+--     end, 0)
+--   end,
+--   desc = "Restore persistence.nvim session on startup if it exists",
+-- })

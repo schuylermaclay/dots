@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./link.sh:*)",
+      "Bash(brew bundle check:*)",
+      "Bash(brew info:*)",
+      "Bash(brew search:*)",
+      "Bash(mas search:*)",
+      "Bash(mise --version)",
+      "Bash(mise ls:*)",
+      "Bash(mise ls-remote:*)",
+      "Bash(mise install:*)",
+      "Bash(git fetch:*)",
+      "Bash(git branch:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh release list:*)",
+      "Bash(gh release view:*)"
+    ]
+  }
+}

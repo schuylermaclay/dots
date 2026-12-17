@@ -1,0 +1,23 @@
+# global gitignore (git reads ~/.config/git/ignore by default)
+# keep this to things that are never wanted in any repo
+
+# macos
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# windows
+ehthumbs.db
+Thumbs.db
+
+# editors
+.idea
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
+Session.vim
+.netrwhist
+
+# per-machine agent settings
+**/.claude/settings.local.json

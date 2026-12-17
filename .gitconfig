@@ -1,0 +1,85 @@
+[user]
+  name = SchuylerMaclay
+  email = schuylermaclay@gmail.com
+  signingkey = ~/.ssh/id_ed25519.pub
+[core]
+  pager = delta
+  editor = nvim
+  # Treat spaces before tabs and all kinds of trailing whitespace as an error.
+  whitespace = fix,space-before-tab,-indent-with-non-tab,trailing-space,cr-at-eol
+	# Make `git rebase` safer on macOS.
+	# More info: <http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/>
+  trustctime = false
+	# Speed up commands involving untracked files such as `git status`.
+	# https://git-scm.com/docs/git-update-index#_untracked_cache
+  untrackedCache = true
+[diff]
+  tool = default-difftool
+  algorithm = histogram
+  colorMoved = default
+  renames = true
+  # i/ w/ c/ prefixes (index, worktree, commit) instead of a/ b/
+  mnemonicPrefix = true
+[difftool "default-difftool"]
+  cmd = code --wait --diff $LOCAL $REMOTE
+[merge]
+  conflictstyle = zdiff3
+[mergetool "code"]
+  cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
+[interactive]
+  diffFilter = delta --color-only
+[delta]
+  navigate = true    # use n and N to move between diff sections
+[branch]
+	# Show most recently changed branches first.
+  sort = -committerdate
+  autosetupmerge = true
+[alias]
+  br = branch
+  co = checkout
+  df = diff
+  lg = log -p
+  who = shortlog -s --
+  pr = pull --rebase
+	logline = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	com = checkout main
+[push]
+  autoSetupRemote = true
+  followTags = true
+  # default = upstream
+[rebase]
+  autostash = true
+  autoSquash = true
+  # move stacked branch pointers along with the rebase
+  updateRefs = true
+[init]
+  defaultBranch = main
+[fetch]
+  prune = true
+  pruneTags = true
+  all = true
+[pull]
+	rebase = true
+  # default = current
+[ghq]
+  # order matters  
+  root = ~/go/src
+  root = ~/repos
+[rerere]
+  # remember conflict resolutions and reapply them
+  enabled = true
+  autoupdate = true
+[tag]
+  sort = version:refname
+  gpgsign = true
+[column]
+  ui = auto
+[commit]
+  verbose = true
+  gpgsign = true
+[help]
+  autocorrect = prompt
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.config/git/allowed_signers

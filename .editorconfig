@@ -1,0 +1,19 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+insert_final_newline = true
+
+# shfmt reads these (https://github.com/mvdan/sh/blob/master/cmd/shfmt/shfmt.1.scd)
+[{*.sh,.bashrc,.bash_profile}]
+shell_variant = bash
+switch_case_indent = true
+space_redirects = true
+
+[*.fish]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
