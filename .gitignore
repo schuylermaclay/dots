@@ -83,6 +83,7 @@ Thumbs.db
 **/.claude/settings.local.json
 
 # fish plugins: installed by fisher from .config/fish/fish_plugins (bootstrap.sh / sysupdate)
+.config/fish/fisher_records
 .config/fish/completions/fisher.fish
 .config/fish/completions/ghq.fish
 .config/fish/conf.d/abbr_tips.fish
