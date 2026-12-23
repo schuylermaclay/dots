@@ -12,7 +12,7 @@ function sysupdate -d "Update all system packages and tooling"
     brew autoremove &&
     brew cleanup --prune=all -s &&
     brew doctor -v || true
-    brew cu --all --include-mas --cleanup --yes --no-quarantine
+    brew cu --all --include-mas --cleanup --yes
 
     _section fisher
     fisher update
