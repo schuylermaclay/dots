@@ -61,12 +61,7 @@ if [ -x /opt/homebrew/bin/brew ]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# Homebrew only loads third-party taps that are explicitly trusted; the Brewfile's taps are the allowlist
-info "Trusting the Brewfile's taps"
-while read -r tap; do
-  run brew trust --tap "$tap"
-done < <(sed -n 's/^tap "\(.*\)"$/\1/p' "$brewfile")
-
+# third-party taps are marked `trusted: true` in the Brewfile, which brew bundle applies before loading them
 info "Packages (brew/Brewfile)"
 run brew bundle install --file "$brewfile" --no-upgrade
 

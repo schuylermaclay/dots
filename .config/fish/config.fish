@@ -121,7 +121,7 @@ abbr --add bbd --set-cursor=! 'brew bundle dump --file $DOTFILES/brew/Brewfile! 
 #  what is installed but not in the Brewfile
 abbr --add bbc 'brew bundle cleanup --file $DOTFILES/brew/Brewfile'
 # brew cask upgrade
-abbr --add bcu 'brew cu --all --cleanup --include-mas --force --no-quarantine --yes'
+abbr --add bcu 'brew cu --all --cleanup --include-mas --force --yes'
 
 # abbr --add g git
 abbr --add gs 'git status'
